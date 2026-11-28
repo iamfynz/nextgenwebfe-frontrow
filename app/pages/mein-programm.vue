@@ -22,6 +22,20 @@ const byDay = computed(() => {
   return [...groups.entries()].map(([day, sessions]) => ({ day, sessions }))
 })
 
+const heading = useTemplateRef<HTMLHeadingElement>('heading')
+const content = useTemplateRef<HTMLDivElement>('content')
+
+// Verschwindet das fokussierte Element mit seiner ganzen Liste (letzte Session eines Tages,
+// „Alle entfernen"), landet der Fokus sonst auf body. Innerhalb einer Liste setzt SessionList
+// den Fokus selbst; `flush: 'post'` lässt ihr den Vortritt.
+watch(count, async (current, previous) => {
+  if (current >= previous) return
+  await nextTick()
+  if (document.activeElement !== document.body) return
+  const nextLink = content.value?.querySelector<HTMLAnchorElement>('li[data-session-id] a[href]')
+  ;(nextLink ?? heading.value)?.focus()
+}, { flush: 'post' })
+
 useSeoMeta({
   title: 'Mein Programm · FrontRow',
   description: 'Deine persönliche Auswahl an Sessions der FrontendNow 2026.',
@@ -29,12 +43,14 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="space-y-group">
+  <div ref="content" class="space-y-group">
     <section class="rounded-card bg-background-contrast px-card py-group text-text-contrast-light md:px-group">
       <p class="text-small font-bold uppercase tracking-wide text-primary">
         FrontendNow 2026
       </p>
-      <h1 class="mt-section-margin text-heading-large font-bold">Mein Programm</h1>
+      <h1 ref="heading" tabindex="-1" class="mt-section-margin text-heading-large font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+        Mein Programm
+      </h1>
       <p class="mt-control max-w-2xl text-lead leading-relaxed text-text-contrast-light">
         Deine gemerkten Sessions, gespeichert auf diesem Gerät. Bleibt auch nach einem Neuladen erhalten.
       </p>
