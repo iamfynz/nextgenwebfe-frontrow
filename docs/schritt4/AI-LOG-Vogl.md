@@ -38,3 +38,12 @@ Live mitgeschrieben während der Arbeit, ein Eintrag pro Prompt. Tool durchgehen
   ```
 
   Der Commit, der Husky selbst einführt, lief durch den Hook (Lint ohne Befund). Die GitHub Action war zum Zeitpunkt dieses Eintrags noch nicht gelaufen; der gemeinsame Test mit Andrea steht aus.
+
+### Eintrag 3
+
+- **Tool:** Claude Code
+- **Prompt im Wortlaut:** „Können wir das Issue #9 noch nachziehen?"
+- **Zweck:** Die Code-Befunde aus meinem Cross-Review von PR #8 (Teil A, Barrierefreiheit) beheben, die seit dem Merge in Issue #9 offen waren, allen voran die Filter, die sich in WebKit nicht per Klick bedienen ließen.
+- **Übernommen:** Fünf Korrekturen in PR #12, je ein Commit: `@mousedown.prevent` auf der Optionsliste in `SessionFilterSelect.vue` (Klick und Touch in WebKit), Pfeiltasten sowie Pos1 und Ende in der offenen Filterliste zusätzlich zur Tab-Schleife, kein blockiertes Scrollen mehr am Rand der Session-Liste, Tastaturhinweis in „Mein Programm" nur noch einmal, Fokus bleibt erhalten, wenn dort eine ganze Tagesliste verschwindet.
+- **Korrigiert/Abgelehnt:** Die Punkte zu Andreas AI-LOG aus dem Issue wurden bewusst nicht angefasst, das Log muss ihre eigene Perspektive bleiben. Die Pfeiltasten enden in „Mein Programm" weiterhin an der Tagesgrenze; das bleibt offen und steht so im PR. Andreas Tab-Schleife im Filter wurde nicht ersetzt, sondern ergänzt.
+- **Prüfmethode:** `npm run lint`, `npm run typecheck`, `npm run build`. Headless-Chrome gegen den Production-Build mit echten Tastenereignissen über CDP: Filter (Enter, Pfeile, Pos1/Ende, Tab und Shift+Tab im Kreis, Enter wählt, Esc schließt, Tab zum nächsten Filter), Session-Liste (Pfeile, Pos1/Ende, Scrollen am Rand), „Mein Programm" (ein Hinweis bei zwei Tagen, Fokus nach Entfernen mitten in der Liste, nach der letzten Session eines Tages und nach „Alle entfernen"); alle Prüfungen bestanden. Klicktest mit Playwright-WebKit 27.2 (Desktop mit Maus, iPhone-Emulation mit Touch): Vor der Korrektur blieb der Filter auf „Alle Tracks" mit 20 Sessions, danach wählt der Klick „Keynotes & Podium" und zeigt 3 Sessions. Nicht getestet: echtes Safari, echtes iPhone, Screenreader.
