@@ -88,6 +88,7 @@ function handleEscape(event: KeyboardEvent) {
       :aria-labelledby="labelId"
       class="absolute inset-x-0 top-full z-10 max-h-64 overflow-auto rounded-input border border-border-light bg-background p-1 shadow-lg"
       @keydown.tab="handleTab"
+      @mousedown.prevent
     >
       <li v-for="option in options" :key="option.value ?? ''">
         <button
