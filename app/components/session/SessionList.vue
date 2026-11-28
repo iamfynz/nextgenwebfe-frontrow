@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import type { SessionDetails } from '~/types/conference'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   sessions: SessionDetails[]
-}>()
+  /** Stehen mehrere Listen auf einer Seite, reicht der sichtbare Tastaturhinweis einmal. */
+  showKeyboardHint?: boolean
+}>(), {
+  showKeyboardHint: true,
+})
 
 const list = useTemplateRef<HTMLUListElement>('list')
 const container = useTemplateRef<HTMLDivElement>('container')
@@ -26,10 +30,10 @@ function navigate(event: KeyboardEvent) {
   if (event.key === 'ArrowUp') destination = Math.max(0, currentIndex - 1)
   if (event.key === 'ArrowDown') destination = Math.min(items.length - 1, currentIndex + 1)
 
+  // Am Rand der Liste bleibt die Taste beim Browser, damit die Seite weiter scrollt.
+  if (destination === currentIndex) return
   event.preventDefault()
-  if (destination !== currentIndex) {
-    items[destination]?.querySelector<HTMLAnchorElement>('a[href]')?.focus()
-  }
+  items[destination]?.querySelector<HTMLAnchorElement>('a[href]')?.focus()
 }
 
 watch(() => props.sessions.map(session => session.id), async (sessionIds) => {
@@ -49,14 +53,14 @@ watch(() => props.sessions.map(session => session.id), async (sessionIds) => {
 
 <template>
   <div ref="container" tabindex="-1" class="space-y-control focus:outline-2 focus:outline-offset-4 focus:outline-border-dark">
-    <p v-if="sessions.length" :id="keyboardHintId" class="text-small">
+    <p v-if="sessions.length && showKeyboardHint" :id="keyboardHintId" class="text-small">
       Mit Pfeil hoch oder runter zwischen Sessions wechseln. Pos1 und Ende springen zur ersten oder letzten Session.
     </p>
     <ul
       v-if="sessions.length"
       ref="list"
       aria-label="Sessions"
-      :aria-describedby="keyboardHintId"
+      :aria-describedby="showKeyboardHint ? keyboardHintId : undefined"
       class="grid gap-card lg:grid-cols-2"
       @keydown="navigate"
     >
