@@ -8,7 +8,7 @@ Funktionalität und Datensatz sind für alle Teams gleich, Branding ist unseres.
 
 ## Setup
 
-Voraussetzung: Node ≥ 20.19 (getestet mit Node 26), npm.
+Voraussetzung: Node 22.22.3+, 24.15+ oder 26+ (Vorgabe von Nuxt 4.6; lokal getestet mit Node 26, die GitHub Action läuft mit Node 24), npm.
 
 ```sh
 npm install
@@ -19,6 +19,7 @@ Weitere Skripte:
 
 ```sh
 npm run typecheck  # vue-tsc
+npm run lint       # ESLint, bricht auch bei Warnungen ab (Qualitäts-Gate, siehe Tooling-Notizen)
 npm run build      # Server-Build nach .output/
 npm run preview    # Build lokal ausliefern (aus dem Projektroot starten, siehe unten)
 npm run generate   # nicht der Zielpfad: seit Schritt 2 sind SSR-Routen dabei, siehe ADR Schritt 2
@@ -117,6 +118,9 @@ docs/schritt3/                     PWA-Setup, Offline-Konzept, Entscheidungsprot
 | Schritt 3 D | [Entscheidungsprotokoll](docs/schritt3/03-entscheidungsprotokoll.md) (beide unabhängigen Testdurchläufe abgeschlossen) |
 | Schritt 3 E | [Verifikations-Nachweis](docs/schritt3/04-verifikations-nachweis.md) |
 | Schritt 3 | [AI-LOG Windisch](docs/schritt3/AI-LOG-Windisch.md) · [AI-LOG Vogl](docs/schritt3/AI-LOG-Vogl.md) |
+| Schritt 4 B | [`eslint.config.js`](eslint.config.js) · [`.github/workflows/lint.yml`](.github/workflows/lint.yml) · [`.husky/pre-commit`](.husky/pre-commit) |
+| Schritt 4 C | [AI-LOG Windisch](docs/schritt4/AI-LOG-Windisch.md) · [AI-LOG Vogl](docs/schritt4/AI-LOG-Vogl.md) |
+| Schritt 4 D | [AI-Reflexion](#ai-reflexion) |
 
 ## Aufgabenteilung Schritt 2
 
@@ -126,6 +130,7 @@ ADR-Punkte entsprechend; Cross-Review und Klick-Test jeweils durch die andere Pe
 
 ## Tooling-Notizen
 
+- Qualitäts-Gate (Schritt 4): ESLint über `@nuxt/eslint`, Regeln in [`eslint.config.js`](eslint.config.js). Als Fehler gelten `any`, ungenutzte Variablen und unbenannte Zahlen außer -1, 0 und 1; Warnungen brechen `npm run lint` ebenfalls ab. Es blockt an zwei Stellen: lokal bricht der Husky-Hook [`.husky/pre-commit`](.husky/pre-commit) den Commit ab (wird bei `npm install` eingerichtet), auf GitHub ist der Check „ESLint und Typecheck" aus [`.github/workflows/lint.yml`](.github/workflows/lint.yml) Pflicht für `main`, auch für Admins. Änderungen kommen deshalb nur über Pull Requests nach `main`.
 - TypeScript ist auf 5.x gepinnt, weil `vue-tsc` TypeScript 7 noch nicht unterstützt.
 - Science Gothic und Inter werden derzeit über Google Fonts geladen; der Service Worker cacht sie ab dem zweiten Seitenaufruf (Schritt 3). Lokales Hosting würde die Lücke beim ersten Aufruf schließen und ist noch offen.
 - Kein Pinia, kein VueUse: Begründung in [ADR D](docs/schritt1/04-technologie-adr.md) und [Konzept C](docs/schritt1/03-state-management-konzept.md).
