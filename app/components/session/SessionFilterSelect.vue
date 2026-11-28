@@ -35,14 +35,28 @@ function select(option: Value | null) {
   close()
 }
 
-function handleTab(event: KeyboardEvent) {
-  const buttons = Array.from(choices.value?.querySelectorAll('button') ?? [])
-  if (!buttons.length) return
+function optionButtons() {
+  return Array.from(choices.value?.querySelectorAll('button') ?? [])
+}
+
+/** Fokus um `offset` Optionen verschieben, am Ende der Liste geht es vorne weiter. */
+function moveFocus(event: KeyboardEvent, offset: number) {
+  const buttons = optionButtons()
   const current = buttons.findIndex(button => button === event.target)
   if (current < 0) return
   event.preventDefault()
-  const offset = event.shiftKey ? -1 : 1
   buttons[(current + offset + buttons.length) % buttons.length]?.focus()
+}
+
+function handleTab(event: KeyboardEvent) {
+  moveFocus(event, event.shiftKey ? -1 : 1)
+}
+
+function focusEdge(event: KeyboardEvent, edge: 'first' | 'last') {
+  const buttons = optionButtons()
+  if (!buttons.length) return
+  event.preventDefault()
+  buttons.at(edge === 'first' ? 0 : -1)?.focus()
 }
 
 function handleFocusOut(event: FocusEvent) {
@@ -67,7 +81,7 @@ function handleEscape(event: KeyboardEvent) {
     @keydown.esc="handleEscape"
   >
     <span :id="labelId">{{ label }}</span>
-    <span :id="hintId" class="sr-only">Enter öffnet und wählt aus. Tab wechselt die Optionen. Escape schließt.</span>
+    <span :id="hintId" class="sr-only">Enter öffnet und wählt aus. Tab oder die Pfeiltasten wechseln die Optionen. Escape schließt.</span>
     <button
       ref="trigger"
       type="button"
@@ -88,6 +102,10 @@ function handleEscape(event: KeyboardEvent) {
       :aria-labelledby="labelId"
       class="absolute inset-x-0 top-full z-10 max-h-64 overflow-auto rounded-input border border-border-light bg-background p-1 shadow-lg"
       @keydown.tab="handleTab"
+      @keydown.down="moveFocus($event, 1)"
+      @keydown.up="moveFocus($event, -1)"
+      @keydown.home="focusEdge($event, 'first')"
+      @keydown.end="focusEdge($event, 'last')"
       @mousedown.prevent
     >
       <li v-for="option in options" :key="option.value ?? ''">
