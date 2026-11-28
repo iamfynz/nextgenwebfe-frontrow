@@ -66,11 +66,11 @@ useSeoMeta({
         </BaseButton>
       </div>
 
-      <section v-for="group in byDay" :key="group.day" :aria-labelledby="`day-${group.day}`">
+      <section v-for="(group, index) in byDay" :key="group.day" :aria-labelledby="`day-${group.day}`">
         <h2 :id="`day-${group.day}`" class="mb-control text-heading-small font-bold">
           {{ formatDay(group.day, 'long') }}
         </h2>
-        <SessionList :sessions="group.sessions" />
+        <SessionList :sessions="group.sessions" :show-keyboard-hint="index === 0" />
       </section>
     </template>
   </div>
