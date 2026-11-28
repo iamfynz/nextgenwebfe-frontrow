@@ -26,10 +26,10 @@ function navigate(event: KeyboardEvent) {
   if (event.key === 'ArrowUp') destination = Math.max(0, currentIndex - 1)
   if (event.key === 'ArrowDown') destination = Math.min(items.length - 1, currentIndex + 1)
 
+  // Am Rand der Liste bleibt die Taste beim Browser, damit die Seite weiter scrollt.
+  if (destination === currentIndex) return
   event.preventDefault()
-  if (destination !== currentIndex) {
-    items[destination]?.querySelector<HTMLAnchorElement>('a[href]')?.focus()
-  }
+  items[destination]?.querySelector<HTMLAnchorElement>('a[href]')?.focus()
 }
 
 watch(() => props.sessions.map(session => session.id), async (sessionIds) => {
