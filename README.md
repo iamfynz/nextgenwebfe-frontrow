@@ -8,7 +8,7 @@ Funktionalität und Datensatz sind für alle Teams gleich, Branding ist unseres.
 
 ## Setup
 
-Voraussetzung: Node ≥ 20.19 (getestet mit Node 26), npm.
+Voraussetzung: Node 22.22.3+, 24.15+ oder 26+ (Vorgabe von Nuxt 4.6; lokal getestet mit Node 26, die GitHub Action läuft mit Node 24), npm.
 
 ```sh
 npm install
@@ -19,6 +19,7 @@ Weitere Skripte:
 
 ```sh
 npm run typecheck  # vue-tsc
+npm run lint       # ESLint, bricht auch bei Warnungen ab (Qualitäts-Gate, siehe Tooling-Notizen)
 npm run build      # Server-Build nach .output/
 npm run preview    # Build lokal ausliefern (aus dem Projektroot starten, siehe unten)
 npm run generate   # nicht der Zielpfad: seit Schritt 2 sind SSR-Routen dabei, siehe ADR Schritt 2
@@ -117,6 +118,9 @@ docs/schritt3/                     PWA-Setup, Offline-Konzept, Entscheidungsprot
 | Schritt 3 D | [Entscheidungsprotokoll](docs/schritt3/03-entscheidungsprotokoll.md) (beide unabhängigen Testdurchläufe abgeschlossen) |
 | Schritt 3 E | [Verifikations-Nachweis](docs/schritt3/04-verifikations-nachweis.md) |
 | Schritt 3 | [AI-LOG Windisch](docs/schritt3/AI-LOG-Windisch.md) · [AI-LOG Vogl](docs/schritt3/AI-LOG-Vogl.md) |
+| Schritt 4 B | [`eslint.config.js`](eslint.config.js) · [`.github/workflows/lint.yml`](.github/workflows/lint.yml) · [`.husky/pre-commit`](.husky/pre-commit) |
+| Schritt 4 C | [AI-LOG Windisch](docs/schritt4/AI-LOG-Windisch.md) · [AI-LOG Vogl](docs/schritt4/AI-LOG-Vogl.md) |
+| Schritt 4 D | [AI-Reflexion](#ai-reflexion) |
 
 ## Aufgabenteilung Schritt 2
 
@@ -126,6 +130,7 @@ ADR-Punkte entsprechend; Cross-Review und Klick-Test jeweils durch die andere Pe
 
 ## Tooling-Notizen
 
+- Qualitäts-Gate (Schritt 4): ESLint über `@nuxt/eslint`, Regeln in [`eslint.config.js`](eslint.config.js). Als Fehler gelten `any`, ungenutzte Variablen und unbenannte Zahlen außer -1, 0 und 1; Warnungen brechen `npm run lint` ebenfalls ab. Es blockt an zwei Stellen: lokal bricht der Husky-Hook [`.husky/pre-commit`](.husky/pre-commit) den Commit ab (wird bei `npm install` eingerichtet), auf GitHub ist der Check „ESLint und Typecheck" aus [`.github/workflows/lint.yml`](.github/workflows/lint.yml) Pflicht für `main`, auch für Admins. Änderungen kommen deshalb nur über Pull Requests nach `main`.
 - TypeScript ist auf 5.x gepinnt, weil `vue-tsc` TypeScript 7 noch nicht unterstützt.
 - Science Gothic und Inter werden derzeit über Google Fonts geladen; der Service Worker cacht sie ab dem zweiten Seitenaufruf (Schritt 3). Lokales Hosting würde die Lücke beim ersten Aufruf schließen und ist noch offen.
 - Kein Pinia, kein VueUse: Begründung in [ADR D](docs/schritt1/04-technologie-adr.md) und [Konzept C](docs/schritt1/03-state-management-konzept.md).
@@ -152,3 +157,17 @@ Den ersten Zuschnitt des von Codex vorgeschlagenen Features habe ich nach meinem
 **3. Wo würde ich künftig bewusst auf AI verzichten?**
 
 Den abschließenden Tastaturtest für FrontRow würde ich selbst durchführen. Bei den Filtern möchte ich direkt beobachten, welches Element nach dem Öffnen den Fokus hat, ob ich die letzte Option wieder verlassen kann und wo ich nach Enter oder Esc lande. Ein erfolgreicher Build zeigt, dass die Anwendung kompiliert, liefert aber keinen Nachweis für diesen Ablauf. Bei der Beurteilung ist auch wichtig, ob ich ohne Maus erkenne, wo ich gerade bin und wie ich zum nächsten Filter komme. Das Ergebnis würde ich mit Browser und beobachtetem Verhalten selbst im AI-LOG festhalten.
+
+### Markus Vogl
+
+**1. Was hat mich beim AI-Einsatz am meisten überrascht?**
+
+Ich arbeite schon lange stark AI-gestützt, deshalb hat mich in diesem Schritt wenig wirklich überrascht. Was mir nach wie vor am meisten bringt, sind Technik- und Architekturvergleiche: In sehr kurzer Zeit bekomme ich einen detaillierten Vergleich, der auf unser Projekt zugeschnitten ist. Beim Qualitäts-Gate war das ESLint gegen Biome, aufgeschlüsselt nach Unterstützung für Vue-Dateien, den drei geforderten Regeln, CI und Git-Hooks. In Schritt 3 lief es genauso bei der Frage, ob wir den handgeschriebenen Service Worker durch Workbox ersetzen. Überraschend ist für mich eher, wie selbstverständlich das geworden ist: Die Recherche ist nicht mehr der Aufwand, sondern der Einstieg in die Entscheidung.
+
+**2. Welchen AI-Vorschlag habe ich bewusst verändert und warum?**
+
+Für das Linter-Gate haben wir Biome als Alternative zu ESLint überlegt. Die erste Begründung von Claude Code gegen Biome, es prüfe die Templates in Vue-Dateien nicht, haben wir nicht ungeprüft übernommen, sondern einen Vergleich mit Belegen aus der aktuellen Doku angefordert. Der Check ergab, dass Biome Vue-Dateien inzwischen samt Template unterstützt, allerdings als experimentell gekennzeichnet, nur mit Opt-in und mit möglichen False Positives. Wir sind trotzdem bei ESLint geblieben, aber mit anderer Begründung: Ein Gate, das Commits blockt, soll in einem Projekt, das fast nur aus `.vue`-Dateien besteht, nicht auf experimenteller Unterstützung aufbauen.
+
+**3. Wo würde ich künftig bewusst auf AI verzichten?**
+
+Einen Bereich, in dem ich AI grundsätzlich nicht einsetzen würde, sehe ich ehrlich gesagt nicht. Die Frage ist für mich weniger das Ob als das Wie. In diesem Schritt hieß das konkret: Aussagen über Tools lasse ich mit der aktuellen Doku belegen, bevor sie eine Entscheidung tragen, wie beim Vergleich von ESLint und Biome. Verhalten im Browser lasse ich im gebauten Stand testen, statt nur den Diff zu lesen; so fiel im Cross-Review auf, dass sich die neuen Filter in WebKit nicht per Klick bedienen lassen. Und die Entscheidung bleibt bei uns: Ob ein Pull Request trotz offenem Befund gemerged wird, habe ich selbst abgewogen. Bewusst einsetzen heißt für mich prüfen und entscheiden, nicht ausschließen.
