@@ -171,3 +171,7 @@ Für das Linter-Gate haben wir Biome als Alternative zu ESLint überlegt. Die er
 **3. Wo würde ich künftig bewusst auf AI verzichten?**
 
 Einen Bereich, in dem ich AI grundsätzlich nicht einsetzen würde, sehe ich ehrlich gesagt nicht. Die Frage ist für mich weniger das Ob als das Wie. In diesem Schritt hieß das konkret: Aussagen über Tools lasse ich mit der aktuellen Doku belegen, bevor sie eine Entscheidung tragen, wie beim Vergleich von ESLint und Biome. Verhalten im Browser lasse ich im gebauten Stand testen, statt nur den Diff zu lesen; so fiel im Cross-Review auf, dass sich die neuen Filter in WebKit nicht per Klick bedienen lassen. Und die Entscheidung bleibt bei uns: Ob ein Pull Request trotz offenem Befund gemerged wird, habe ich selbst abgewogen. Bewusst einsetzen heißt für mich prüfen und entscheiden, nicht ausschließen.
+
+### Gemeinsame Schlussbemerkung
+
+Wir stimmen darin überein, dass ein AI-Ergebnis erst zählt, wenn es am laufenden FrontRow geprüft ist: Andrea hat die Filter selbst mit der Tastatur durchprobiert, Markus hat Tool-Aussagen gegen die Doku und das Verhalten im gebauten Stand testen lassen. Unterschiedlich sehen wir, ob es Bereiche ohne AI geben soll: Andrea würde den abschließenden Tastaturtest bewusst selbst machen, Markus schließt keinen Bereich aus und achtet stattdessen darauf, wie er AI einsetzt.
