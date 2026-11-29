@@ -2,8 +2,8 @@ Abgabe – Next Generation Web Frontends
 ======================================
 
 Lehrveranstaltung:  Next Generation Web Frontends (FH Technikum Wien, LV-Leitung Helmuth Lammer)
-Assignment:         05b Team Assignment – Projektarbeit
-Aktueller Stand:    Schritt 3: PWA & Offline-Strategie (gemeinsame Bewertung mit Schritt 2)
+Assignment:         06b Team Assignment – Projektarbeit
+Aktueller Stand:    Schritt 4: AI-Workflow & Dokumentation
 
 Team:               FrontRow
 Teammitglieder:     Markus Vogl     (markusvogl@outlook.at)
@@ -11,7 +11,20 @@ Teammitglieder:     Markus Vogl     (markusvogl@outlook.at)
 
 Repository:         https://github.com/iamfynz/nextgenwebfe-frontrow
 Branch:             main
-Abgabe-Stand:       main, 2026-11-15 (Schritt 3: Offline-Strategie, Cross-Review und beide Testdurchläufe abgeschlossen)
+Abgabe-Stand:       main, 2026-11-29 (Schritt 4: Erweiterung, Linter-Gate, AI-LOGs, AI-Reflexion)
+Schritt-4-PRs:      https://github.com/iamfynz/nextgenwebfe-frontrow/pull/8   (A: Tastaturbedienung und ARIA für Session-Liste und Filter; gemerged)
+                    https://github.com/iamfynz/nextgenwebfe-frontrow/pull/10  (B: ESLint, GitHub Action, Husky-Hook; gemerged)
+                    https://github.com/iamfynz/nextgenwebfe-frontrow/pull/11  (README zum Gate, AI-Reflexion Vogl; gemerged)
+                    https://github.com/iamfynz/nextgenwebfe-frontrow/pull/12  (Korrekturen aus dem Cross-Review von PR #8, Issue #9; gemerged)
+
+Deliverables S4:    app/components/session/SessionFilterSelect.vue, SessionList.vue, SessionCard.vue  (A: Erweiterung)
+                    eslint.config.js                              (B: Lint-Konfiguration)
+                    .github/workflows/lint.yml                    (B: CI-Check, Pflicht für main)
+                    .husky/pre-commit                             (B: Pre-Commit-Hook)
+                    docs/schritt4/AI-LOG-Windisch.md, AI-LOG-Vogl.md  (C; Nachweis des geblockten Commits in AI-LOG-Vogl, Eintrag 2)
+                    README.md, Abschnitt „AI-Reflexion"           (D: Einzelantworten + gemeinsame Schlussbemerkung)
+
+Schritt 3:          main bis Commit 1cd5fc4 (2026-11-15)
 Schritt-3-PRs:      https://github.com/iamfynz/nextgenwebfe-frontrow/pull/4  (Manifest, Icons, erster Service Worker; gemerged)
                     https://github.com/iamfynz/nextgenwebfe-frontrow/pull/5  (Workbox, Offline-Lücken, Dokumente; gemerged)
                     https://github.com/iamfynz/nextgenwebfe-frontrow/pull/6  (Manifest-Icons, Andreas Testdurchlauf, Cross-Review; gemerged)
@@ -33,6 +46,9 @@ Schritt 2:          main bis Commit 3db21aa, PR https://github.com/iamfynz/nextg
 
 Schritt 1:          docs/schritt1/ (A–D, AI-LOG.md), tokens/tokens.css
 
+Aufgabenteilung S4: Andrea Windisch  Person 1: A (Barrierefreiheits-Verbesserung) + eigenes AI-LOG
+                    Markus Vogl      Person 2: B (Linter-Gate) + eigenes AI-LOG, Korrekturen aus dem Cross-Review (PR #12)
+                    Gemeinsam: Auswahl der Erweiterung, Test des Gates (README, Tooling-Notizen), Schlussbemerkung der Reflexion.
 Aufgabenteilung S3: Andrea Windisch  A (Manifest, Icons, SW-Registrierung), erster Service Worker
                     Markus Vogl      C (Umstieg auf Workbox, Daten- und Seiten-Caching), E, Entwürfe B + D
                     B gemeinsam entschieden; D: Entwurf Markus, Ergänzung und zweiter Testdurchlauf Andrea.
@@ -42,5 +58,6 @@ Routen:             /programm · /programm/[id] · /speakers · /speakers/[id] �
 
 Start:              npm install
                     npm run dev   →  http://localhost:3000
+                    npm run lint  →  ESLint, bricht bei Fehlern und Warnungen ab
                     Production:   npm run build && node .output/server/index.mjs  (aus dem Projektroot)
                     Offline-Test: nur im Production-Build, der Service Worker ist im Dev-Server nicht aktiv
