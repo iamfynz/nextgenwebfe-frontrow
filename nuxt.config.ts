@@ -35,6 +35,10 @@ export default defineNuxtConfig({
     storage: {
       data: { driver: 'fs', base: './public/data' },
     },
+    // Derselbe Datensatz zusätzlich im Server-Bundle (Storage „assets:data"). Auf Plattformen ohne
+    // public/ neben dem Server-Prozess (Vercel: Serverless Function) greift die API-Route darauf zurück.
+    // Pfad relativ zu server/.
+    serverAssets: [{ baseName: 'data', dir: '../public/data' }],
   },
 
   // Eine zentrale CSS-Einstiegsdatei; sie importiert tokens/tokens.css + Tailwind.
