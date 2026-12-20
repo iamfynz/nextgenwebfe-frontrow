@@ -1,5 +1,9 @@
 import type { SessionDetails } from '~/types/conference'
 
+/** Chronologisch: erst Konferenztag, dann Startzeit (beides ISO-Strings, also als Text vergleichbar). */
+const byStart = (a: SessionDetails, b: SessionDetails) =>
+  `${a.day}${a.startTime}`.localeCompare(`${b.day}${b.startTime}`)
+
 /**
  * Domänenschicht für Sessions.
  * Bezieht die Rohdaten ausschließlich aus useConferenceData und stellt
@@ -31,9 +35,17 @@ export async function useSessions() {
 
   const getSession = (id: string) => sessionDetailsById.value.get(id)
 
+  /**
+   * Löst IDs zu Sessions auf und sortiert sie chronologisch. Unbekannte IDs fallen weg.
+   * Einzige Stelle für diese Reihenfolge (Speaker-Profil, „Mein Programm").
+   */
+  const getSessionsSorted = (ids: readonly string[]): SessionDetails[] =>
+    ids.map(getSession).filter(session => session !== undefined).sort(byStart)
+
   return {
     sessions: sessionDetails,
     getSession,
+    getSessionsSorted,
     status,
     error,
     refresh,

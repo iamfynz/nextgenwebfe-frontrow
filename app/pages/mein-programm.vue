@@ -3,15 +3,10 @@
  * „Mein Programm". Rendering: CSR (`ssr: false` in nuxt.config.ts, ADR Schritt 2, Punkt E).
  * Zeigt den in localStorage persistierten State (nur IDs), aufgelöst gegen den Datensatz.
  */
-const { getSession } = await useSessions()
+const { getSessionsSorted } = await useSessions()
 const { sessionIds, isHydrated, count, clear } = useMyProgram()
 
-const mySessions = computed(() =>
-  sessionIds.value
-    .map(getSession)
-    .filter(session => session !== undefined)
-    .sort((a, b) => `${a.day}${a.startTime}`.localeCompare(`${b.day}${b.startTime}`)),
-)
+const mySessions = computed(() => getSessionsSorted(sessionIds.value))
 
 // Gruppierung nach Konferenztag, damit der eigene Zeitplan lesbar ist.
 const byDay = computed(() => {
