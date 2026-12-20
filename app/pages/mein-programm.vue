@@ -40,7 +40,7 @@ useSeoMeta({
 <template>
   <div ref="content" class="space-y-group">
     <section class="rounded-card bg-background-contrast px-card py-group text-text-contrast-light md:px-group">
-      <p class="text-small font-bold uppercase tracking-wide text-primary">
+      <p class="text-small font-bold uppercase tracking-wide text-text-color">
         FrontendNow 2026
       </p>
       <h1 ref="heading" tabindex="-1" class="mt-section-margin text-heading-large font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">

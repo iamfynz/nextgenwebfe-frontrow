@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* Primitive Tokens: Farben */
   --primitive-color-green-500: #102928;
   --primitive-color-green-400: #1B3F3D;
@@ -61,7 +63,10 @@
   --token-text-light: var(--primitive-color-green-200);
   --token-text-contrast-primary: var(--primitive-color-cream-500);
   --token-text-contrast-light: var(--primitive-color-cream-700);
+  /* Akzenttext auf der Kontrastfläche (background-contrast). */
   --token-text-color: var(--primitive-color-lime);
+  /* Text auf Markenflächen (primary/Lime): bleibt in jedem Theme dunkel. */
+  --token-text-on-color: var(--primitive-color-green-500);
 
   --token-primary: var(--primitive-color-lime);
   --token-secondary: var(--primitive-color-blue);
@@ -87,6 +92,7 @@
   --color-text-contrast-primary: var(--token-text-contrast-primary);
   --color-text-contrast-light: var(--token-text-contrast-light);
   --color-text-color: var(--token-text-color);
+  --color-text-on-color: var(--token-text-on-color);
 
   --color-primary: var(--token-primary);
   --color-secondary: var(--token-secondary);
@@ -122,8 +128,11 @@
   --text-heading-large: var(--primitive-font-size-3xl);
 }
 
-/* Später hier die --token-* Farbwerte überschreiben. */
+/* Dark Theme: überschreibt nur die semantischen Farbwerte. Gesetzt wird das Attribut vom
+   Start-Skript im <head> und von useTheme() (app/utils/theme.ts, app/composables/useTheme.ts). */
 :root[data-theme="dark"] {
+  color-scheme: dark;
+
   --token-background: var(--primitive-color-green-500);
   --token-background-contrast: var(--primitive-color-cream-500);
   --token-background-card: var(--primitive-color-green-400);
@@ -134,7 +143,8 @@
   --token-text-light: var(--primitive-color-green-100);
   --token-text-contrast-primary: var(--primitive-color-green-500);
   --token-text-contrast-light: var(--primitive-color-green-300);
-  --token-text-color: var(--primitive-color-lime);
+  /* Die Kontrastfläche ist hier cremefarben; Lime wäre darauf nicht lesbar. */
+  --token-text-color: var(--primitive-color-green-300);
 
   --token-primary: var(--primitive-color-lime);
   --token-secondary: var(--primitive-color-blue);

@@ -34,7 +34,7 @@ const baseClass
     + 'disabled:cursor-not-allowed disabled:opacity-50'
 
 const variantClass = {
-  primary: 'border-transparent bg-primary text-text-primary hover:brightness-90 hover:text-text-primary focus:text-text-primary active:text-text-primary visited:text-text-primary',
+  primary: 'border-transparent bg-primary text-text-on-color hover:brightness-90 hover:text-text-on-color focus:text-text-on-color active:text-text-on-color visited:text-text-on-color',
   secondary: 'border-border-dark bg-transparent text-text-primary hover:bg-background-contrast hover:text-text-contrast-primary',
 } as const
 </script>
