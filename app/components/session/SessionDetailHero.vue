@@ -11,7 +11,7 @@ defineProps<{
   <header class="overflow-hidden rounded-card bg-background-contrast text-text-contrast-primary">
     <div class="px-card py-group md:px-group md:py-section">
       <div class="flex flex-wrap items-center gap-section-margin text-small font-bold uppercase tracking-wide">
-        <span class="rounded-button bg-primary px-control py-1 text-text-primary">
+        <span class="rounded-button bg-primary px-control py-section-margin text-text-primary">
           {{ session.format }}
         </span>
         <span class="text-text-color">{{ trackName }}</span>

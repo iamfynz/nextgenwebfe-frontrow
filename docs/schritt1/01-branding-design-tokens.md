@@ -17,6 +17,8 @@ Das dritte Kriterium ist Konsistenz. Gemeinsame Skalen verhindern, dass jede Kom
 Vorerst beschränken wir uns auf diese grundlegenden Kategorien. Dadurch bleibt das Set für beide Teammitglieder übersichtlich. Weitere Tokens können wir ergänzen, wenn sie bei der Umsetzung tatsächlich gebraucht werden.
 
 Seit Schritt 2 verweist `--spacing-section-margin` auf `--primitive-space-1` (0,25 rem) statt auf `--primitive-space-2`. Der engere Abstand trennt unmittelbar zusammengehörige Inhalte, ohne einen neuen primitiven Wert einzuführen. Außerdem wurde der Karten- und Footer-Hintergrund `--primitive-color-cream-600` auf `#f4f2ee` angepasst. Der etwas dunklere Creme-Ton hebt Flächen vom Seitenhintergrund ab; die semantischen Zuordnungen und das Token-System bleiben unverändert.
+
+Nach Schritt 4 (Review-Befunde) sind drei semantische Abstände dazugekommen: `--spacing-inline` (0,5 rem, Abstand zwischen Elementen in einer Zeile) sowie `--spacing-button-x` und `--spacing-button-y` für das Innenmaß des Buttons. Dafür gibt es zwei neue Primitive, `--primitive-space-2-5` (0,75 rem) und `--primitive-space-3-5` (1,25 rem). Vorher standen an diesen Stellen Tailwind-Standardwerte (`gap-2`, `px-5`, `py-3`, `py-1`, `mt-1`, `p-1`) direkt in den Komponenten; die Maße sind gleich geblieben. Der Warnton des Dark Mode ist jetzt das Primitive `--primitive-color-red-light` statt eines Hex-Werts im Theme-Block.
 ## Kontrastprüfung (WCAG 2.1 AA)
 
 Ergebnis des Cross-Reviews (Markus V., 2026-10-10), Werte mit dem WebAIM Contrast Checker nachgerechnet. Grenzwert: 4,5:1 für Normaltext, 3:1 für Großtext.
