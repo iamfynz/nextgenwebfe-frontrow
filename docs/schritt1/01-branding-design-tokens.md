@@ -35,11 +35,13 @@ Ergebnis des Cross-Reviews (Markus V., 2026-10-10), Werte mit dem WebAIM Contras
 | text-contrast-light / background-contrast | 11,88:1 | ✓ |
 | text-color (Lime) / background-contrast | 12,83:1 | ✓ |
 | warning / background | 4,75:1 | ✓ |
-| text-light / background | 3,82:1 | nur Großtext |
-| text-light / background-card | 3,57:1 | nur Großtext |
+| text-light / background | 7,30:1 | ✓ |
+| text-light / background-card | 6,70:1 | ✓ |
 
 Alle Paare des Dark-Themes liegen über 7:1.
 
-Nachprüfung am 2026-12-20 mit dem umschaltbaren Theme: Ein Skript hat im Production-Build auf sechs Seiten (Start, Programm, Session-Detail, Mein Programm, Speaker, Speaker-Profil) und bei geöffnetem Filter für jeden sichtbaren Text das Kontrastverhältnis zum tatsächlichen Hintergrund berechnet. Im Dark Theme liegt kein Text unter 4,5:1 (Großtext 3:1). Im Light Theme bestätigt die Messung die beiden Zeilen „nur Großtext" aus der Tabelle: `text-light` wird auch für 14-px-Text verwendet (Navigation, Metadaten der Karten) und erreicht dort 3,5:1 bis 3,8:1. Das ist offen und nicht Teil dieser Änderung.
+Nachprüfung am 2026-12-20 mit dem umschaltbaren Theme: Ein Skript hat im Production-Build auf sechs Seiten (Start, Programm, Session-Detail, Mein Programm, Speaker, Speaker-Profil) und bei geöffnetem Filter für jeden sichtbaren Text das Kontrastverhältnis zum tatsächlichen Hintergrund berechnet. Im Dark Theme liegt kein Text unter 4,5:1 (Großtext 3:1). Im Light Theme bestätigt die Messung die beiden Zeilen „nur Großtext" aus der Tabelle: `text-light` wird auch für 14-px-Text verwendet (Navigation, Metadaten der Karten) und erreicht dort 3,5:1 bis 3,8:1. Dieser Stand ist mit dem Nachtrag vom 2026-12-22 (siehe unten) behoben.
 
 Befund: `text-light` erreicht nur AA für Großtext, wird im Grundgerüst aber für kleine Beschriftungen verwendet. Lime ist als Textfarbe nur auf Dunkelgrün zulässig (auf Creme 1,17:1). Beides wird in Schritt 2 behoben, entweder durch `green-300` (#3D5A59) als `text-light` oder durch Beschränkung auf Großtext.
+
+Nachtrag 2026-12-22 (Befund aus dem Peer-Review): `--token-text-light` zeigt im Light Theme jetzt auf `--primitive-color-green-300` (#3D5A59) statt auf `green-200` (#6A8684). Damit erreicht `text-light` 7,30:1 auf `background` und 6,70:1 auf `background-card` (vorher 3,82:1 und 3,57:1) und erfüllt AA auch für 14-px-Text. Die Werte sind nach der WCAG-Formel nachgerechnet, die Tabelle oben zeigt den neuen Stand. Das Dark Theme ist unverändert (`green-100`).

@@ -60,7 +60,7 @@
   --token-surface: var(--primitive-color-mint);
 
   --token-text-primary: var(--primitive-color-green-500);
-  --token-text-light: var(--primitive-color-green-200);
+  --token-text-light: var(--primitive-color-green-300);
   --token-text-contrast-primary: var(--primitive-color-cream-500);
   --token-text-contrast-light: var(--primitive-color-cream-700);
   /* Akzenttext auf der Kontrastfläche (background-contrast). */
