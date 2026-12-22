@@ -10,7 +10,7 @@ const mySessions = computed(() =>
   sessionIds.value
     .map(getSession)
     .filter(session => session !== undefined)
-    .sort((a, b) => `${a.day}${a.startTime}`.localeCompare(`${b.day}${b.startTime}`)),
+    .sort(compareSessionsBySchedule),
 )
 
 // Gruppierung nach Konferenztag, damit der eigene Zeitplan lesbar ist.

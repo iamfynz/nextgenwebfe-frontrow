@@ -21,7 +21,7 @@ const sessions = computed(() =>
   speaker.value!.sessions
     .map(session => getSession(session.id))
     .filter(session => session !== undefined)
-    .sort((a, b) => `${a.day}${a.startTime}`.localeCompare(`${b.day}${b.startTime}`)),
+    .sort(compareSessionsBySchedule),
 )
 
 useSeoMeta({
