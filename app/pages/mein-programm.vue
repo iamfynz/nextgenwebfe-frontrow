@@ -3,15 +3,10 @@
  * „Mein Programm". Rendering: CSR (`ssr: false` in nuxt.config.ts, ADR Schritt 2, Punkt E).
  * Zeigt den in localStorage persistierten State (nur IDs), aufgelöst gegen den Datensatz.
  */
-const { getSession } = await useSessions()
+const { getSessionsSorted } = await useSessions()
 const { sessionIds, isHydrated, count, clear } = useMyProgram()
 
-const mySessions = computed(() =>
-  sessionIds.value
-    .map(getSession)
-    .filter(session => session !== undefined)
-    .sort((a, b) => `${a.day}${a.startTime}`.localeCompare(`${b.day}${b.startTime}`)),
-)
+const mySessions = computed(() => getSessionsSorted(sessionIds.value))
 
 // Gruppierung nach Konferenztag, damit der eigene Zeitplan lesbar ist.
 const byDay = computed(() => {
@@ -45,7 +40,7 @@ useSeoMeta({
 <template>
   <div ref="content" class="space-y-group">
     <section class="rounded-card bg-background-contrast px-card py-group text-text-contrast-light md:px-group">
-      <p class="text-small font-bold uppercase tracking-wide text-primary">
+      <p class="text-small font-bold uppercase tracking-wide text-text-color">
         FrontendNow 2026
       </p>
       <h1 ref="heading" tabindex="-1" class="mt-section-margin text-heading-large font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">

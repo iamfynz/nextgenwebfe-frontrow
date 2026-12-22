@@ -21,7 +21,7 @@ useSeoMeta({
 <template>
   <div class="space-y-group">
     <section class="rounded-card bg-background-contrast px-card py-group text-text-contrast-light md:px-group">
-      <p class="text-small font-bold uppercase tracking-wide text-primary">
+      <p class="text-small font-bold uppercase tracking-wide text-text-color">
         FrontendNow 2026
       </p>
       <h1 class="mt-section-margin text-heading-large font-bold">Speaker</h1>

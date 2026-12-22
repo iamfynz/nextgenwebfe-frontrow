@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Layout-Layer: kennt Navigation und den globalen Zähler von „Mein Programm" (ADR B). */
+/** Layout-Layer: kennt Navigation, den globalen Zähler von „Mein Programm" und den Theme-Umschalter (ADR B). */
 const { count, isHydrated } = useMyProgram()
 
 const links = [
@@ -26,9 +26,10 @@ const links = [
           {{ link.label }}
           <span
             v-if="link.to === '/mein-programm' && isHydrated && count > 0"
-            class="rounded-button bg-primary px-section-margin text-text-primary tabular-nums"
+            class="rounded-button bg-primary px-section-margin text-text-on-color tabular-nums"
           >{{ count }}<span class="sr-only"> gemerkte Sessions</span></span>
         </NuxtLink>
+        <ThemeToggle />
       </nav>
     </div>
   </header>

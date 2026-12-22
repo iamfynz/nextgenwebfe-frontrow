@@ -11,8 +11,8 @@ const titleId = useId()
 
 <template>
   <BaseCard class="group flex h-full flex-col overflow-hidden">
-    <div class="flex flex-wrap gap-2 items-center text-small uppercase tracking-wide font-bold">
-      <span class="rounded-button bg-surface px-control py-1 text-text-primary">
+    <div class="flex flex-wrap gap-inline items-center text-small uppercase tracking-wide font-bold">
+      <span class="rounded-button bg-surface px-control py-section-margin text-text-primary">
         {{ session.format }}
       </span>
       <span class="text-text-light">
@@ -32,11 +32,11 @@ const titleId = useId()
       <dl class="mt-card grid grid-cols-2 gap-control border-t border-border-contrast-dark pt-card text-small text-text-light">
         <div>
           <dt class="font-bold uppercase tracking-wide">Raum</dt>
-          <dd class="mt-1 text-text-light">{{ session.room?.name ?? 'Noch offen' }}</dd>
+          <dd class="mt-section-margin text-text-light">{{ session.room?.name ?? 'Noch offen' }}</dd>
         </div>
         <div>
           <dt class="font-bold uppercase tracking-wide">Level</dt>
-          <dd class="mt-1 text-text-light">{{ session.level }}</dd>
+          <dd class="mt-section-margin text-text-light">{{ session.level }}</dd>
         </div>
       </dl>
 
@@ -44,7 +44,7 @@ const titleId = useId()
         <p class="text-small text-text-light font-bold uppercase tracking-wide">
           {{ session.speakers.length === 1 ? 'Speaker' : 'Speaker:innen' }}
         </p>
-        <p class="mt-1 text-text-light">
+        <p class="mt-section-margin text-text-light">
           {{ session.speakers.map(speaker => speaker.name).join(', ') }}
         </p>
       </div>

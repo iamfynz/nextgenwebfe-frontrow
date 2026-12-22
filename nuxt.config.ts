@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite'
+import { THEME_INIT_SCRIPT } from './app/utils/theme'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -67,6 +68,8 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/manifest.webmanifest' },
         { rel: 'apple-touch-icon', href: '/icons/icon-192.png' },
       ],
+      // Setzt data-theme vor dem ersten Zeichnen (gespeicherte Wahl, sonst Systemeinstellung).
+      script: [{ key: 'theme-init', innerHTML: THEME_INIT_SCRIPT, tagPosition: 'head' }],
     },
   },
 })

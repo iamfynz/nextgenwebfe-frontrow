@@ -1,6 +1,6 @@
 # B — ADR: Komponenten- & Ordnerstruktur
 
-> Federführung: Person 2 · Datum: 2026-10-06 · Aktualisiert: 2026-10-31 auf den Stand nach Schritt 2 (Ordnernamen, Routen, Komponentenübersicht)
+> Federführung: Person 2 · Datum: 2026-10-06 · Aktualisiert: 2026-10-31 auf den Stand nach Schritt 2 (Ordnernamen, Routen, Komponentenübersicht) · 2026-12-20: Theme-Umschalter (`ThemeToggle`, `useTheme`, `utils/theme.ts`), Sortierung in `useSessions`
 
 ## Kontext
 
@@ -54,11 +54,12 @@ app/
 │   ├── session/               Feature: SessionCard, SessionList, SessionFilter, SessionDetailHero, SessionDetailGrid, SessionDetailSpeakerCard
 │   ├── speaker/               Feature: SpeakerCard, SpeakerDetailHero, SpeakerSessionList
 │   ├── program/               Feature: ProgramToggle
-│   └── layout/                AppHeader (Navigation + Zähler), AppFooter
-├── composables/               useConferenceData (Datenschicht) · useSessions, useSpeakers, useSessionFilter, useMyProgram (Domäne)
+│   └── layout/                AppHeader (Navigation + Zähler), ThemeToggle, AppFooter
+├── composables/               useConferenceData (Datenschicht) · useSessions, useSpeakers, useSessionFilter, useMyProgram (Domäne) · useTheme (Darstellung)
 ├── layouts/default.vue
 ├── pages/                     index · programm/, programm/[id] · speakers/, speakers/[id] · mein-programm
 ├── utils/formatDay.ts         einzige Datumsformatierung (Konferenz-Zeitzone)
+├── utils/theme.ts             Theme-Konstanten und Start-Skript für den <head>
 └── types/conference.ts
 server/api/conference-data.get.ts   liest den Datensatz pro Request (siehe Rendering-ADR Schritt 2)
 public/data/conference-data.json
@@ -72,14 +73,14 @@ Zwei Abweichungen vom ursprünglichen Plan, beide in Schritt 2 entschieden:
 **Schicht-Regeln:**
 - **Base** kennt keine Domäne, keinen State, nur Props/Slots/Emits.
 - **Feature** kennt die Domäne, erhält aufgelöste Daten per Props (SessionCard bekommt Track/Room/Speaker fertig) oder nutzt Composables (ProgramToggle), komponiert Base-Komponenten.
-- **Layout** rahmt Seiten (Header/Footer), kennt Navigation und den globalen Zähler aus `useMyProgram`.
-- **Pages** orchestrieren: `await useSessions()` / `useSpeakers()`, Filter-Composable, Übergabe an Features. Kein Markup-Detail.
+- **Layout** rahmt Seiten (Header/Footer), kennt Navigation, den globalen Zähler aus `useMyProgram` und den Theme-Umschalter (`ThemeToggle` mit `useTheme`). Das Theme ist ein Anliegen des Seitenrahmens, keine Domäne; deshalb liegt der Umschalter hier und nicht in einem Feature-Ordner.
+- **Pages** orchestrieren: `await useSessions()` / `useSpeakers()`, Filter-Composable, Übergabe an Features. Kein Markup-Detail. Sortierung gehört in die Domänenschicht: Die chronologische Reihenfolge liefert `useSessions().getSessionsSorted()`, Seiten sortieren nicht selbst.
 - **Composables** sind zweischichtig: `useConferenceData` (Datenschicht: laden, indizieren, joinen) und darauf aufbauende Domänen-Composables (`useSessions`, `useSpeakers`, `useSessionFilter`, `useMyProgram`). Nur die Datenschicht ruft `useAsyncData` auf. Details in [Konzept C](./03-state-management-konzept.md).
 - Komponenten werden **ohne Pfad-Präfix** registriert (`pathPrefix: false`) → Dateinamen müssen projektweit eindeutig sein.
 
 ## Komponentenübersicht
 
-Stand nach Schritt 2; alle Knoten existieren.
+Stand 2026-12-20; alle Knoten existieren.
 
 ```mermaid
 flowchart TD
@@ -97,6 +98,7 @@ flowchart TD
     C3[useMyProgram]
     C4[useSessions]
     C5[useSpeakers]
+    C6[useTheme]
   end
   subgraph Feature
     F1[SessionCard]
@@ -114,6 +116,7 @@ flowchart TD
   subgraph Layout
     L1[AppHeader]
     L2[AppFooter]
+    L3[ThemeToggle]
   end
   S[server/api/conference-data] --> C1
   C4 & C5 --> C1
@@ -130,6 +133,8 @@ flowchart TD
   P3 --> F4
   P6 --> C3
   L1 --> C3
+  L1 --> L3 --> C6
+  L3 --> B3
   F1 & F3 & F6 & F7 --> B1
   F1 & F2 & F3 & F4 & F6 & F7 --> B3
 ```
@@ -139,5 +144,6 @@ flowchart TD
 - (+) Jeder neue Teil hat einen eindeutigen Platz; die Schicht-Regeln beantworten im Review die Frage „wo gehört das hin".
 - (+) Base-Komponenten sind Kandidaten für eine spätere Komponentenbibliothek; Feature-Komponenten bleiben dünn.
 - (+) Filterlogik ist ohne Browser testbar (Vitest, später).
+- (+) Der Theme-Umschalter kam ohne Änderung an Feature-Komponenten aus: ein Composable, eine Layout-Komponente, die Farben über die Tokens.
 - (−) Eindeutige Dateinamen sind Pflicht (Konvention: Präfix `Base*`, `App*`, Domäne im Namen).
 - (−) Wächst das Projekt auf viele Domänen, wäre ein Umzug auf Feature-Slices (Option 2) ein mechanischer Refactor: die Schichtregeln bleiben gleich.

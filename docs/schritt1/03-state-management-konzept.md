@@ -1,6 +1,6 @@
 # C — State-Management-Konzept: „Mein Programm" & conference-data.json
 
-> Federführung: Person 2 · Aktualisiert: 2026-10-31 auf den Stand nach Schritt 2 (Datenquelle zur Laufzeit, Dashboard als CSR-Route)
+> Federführung: Person 2 · Aktualisiert: 2026-10-31 auf den Stand nach Schritt 2 (Datenquelle zur Laufzeit, Dashboard als CSR-Route) · 2026-12-20: Theme als dritter, kleiner State
 > Umsetzungsstand: `useConferenceData()` seit Schritt 1, `useMyProgram()` seit Schritt 2 implementiert.
 
 ## Zwei Arten von State
@@ -31,6 +31,18 @@ Beide werden getrennt in eigenen Composables modelliert, ohne zusätzliche Libra
 **Persistenz.** Key `frontrow:my-program:v1` (Versionssuffix für Migrationen). Geschrieben wird explizit in den Mutationen, nicht über einen Watcher am Scope einer Komponente. Fehler (Quota, Private Mode) schlagen still fehl.
 
 **Rehydration.** Einmalig in `onMounted` (Flag `isHydrated`), damit Server-HTML und erster Client-Render identisch sind. Bis dahin zeigt das Dashboard einen Ladehinweis und die Merken-Buttons auf SSR-Seiten sind deaktiviert. Das Dashboard `/mein-programm` selbst ist eine CSR-Route (`ssr: false`), weil der Server dort nichts Sinnvolles rendern könnte (Rendering-ADR, Punkt E).
+
+## Darstellungs-Präferenz: `useTheme()`
+
+> Nachtrag 2026-12-20
+
+Das Theme (hell/dunkel) ist ein dritter State, pro Gerät wie „Mein Programm", aber ohne Bezug zum Datensatz. Er folgt demselben Muster, mit einem Unterschied beim Laden.
+
+**Optionen für das Laden.** (a) Wie `useMyProgram()` erst in `onMounted` aus dem `localStorage` lesen: einfach, aber die Seite würde bei jedem Laden kurz hell aufblitzen, weil der Server die Wahl nicht kennt. (b) Die Wahl in einem Cookie halten, damit der Server das richtige Theme rendert: kein Aufblitzen, aber die SSR-Antwort hinge dann vom Cookie ab und gecachte Seiten im Service Worker könnten das falsche Theme enthalten. (c) Ein kleines Skript im `<head>` setzt `data-theme` auf `<html>`, bevor der Browser zeichnet.
+
+**Entscheidung: (c).** Das Skript (`app/utils/theme.ts`, eingebunden in `nuxt.config.ts`) liest den Key `frontrow:theme:v1`; ohne gespeicherte Wahl gilt die Systemeinstellung (`prefers-color-scheme`), sonst hell. Es setzt nur ein Attribut, das Vue nicht rendert, deshalb bleiben Server-HTML und erster Client-Render identisch. `useTheme()` liest den Stand nach dem Mount ab (`useState`, Flag `isHydrated`) und schreibt bei jedem Umschalten Attribut und `localStorage`. Gespeichert wird nur eine ausdrückliche Wahl.
+
+**Preis.** Ein Inline-Skript im `<head>`; eine strikte Content-Security-Policy bräuchte dafür einen Hash. Der Umschalter ist bis zur Rehydration deaktiviert. Keine Tab-Synchronisation, wie bei „Mein Programm".
 
 ## Datenfluss
 
@@ -72,7 +84,7 @@ sequenceDiagram
 ## Konsequenzen
 
 - (+) Eine Datenquelle, keine Kopien; Programmänderungen schlagen überall durch.
-- (+) Kein Store-Framework, zwei kleine typisierte Composables.
+- (+) Kein Store-Framework, drei kleine typisierte Composables (`useConferenceData`, `useMyProgram`, `useTheme`).
 - (−) Kurzes Aufblitzen des leeren Zustands vor der Rehydration (umgesetzt: Dashboard als CSR-Route mit Ladehinweis, Toggles bis zur Rehydration deaktiviert).
 - (−) Die App hängt an einer erreichbaren Datenroute; fällt sie aus, gibt es keine veraltete Kopie als Fallback (bewusst, siehe Rendering-ADR).
 - (−) Keine Tab-Synchronisation (per `storage`-Event ergänzbar).

@@ -100,7 +100,7 @@ function handleEscape(event: KeyboardEvent) {
       :id="choicesId"
       ref="choices"
       :aria-labelledby="labelId"
-      class="absolute inset-x-0 top-full z-10 max-h-64 overflow-auto rounded-input border border-border-light bg-background p-1 shadow-lg"
+      class="absolute inset-x-0 top-full z-10 max-h-64 overflow-auto rounded-input border border-border-light bg-background p-section-margin shadow-lg"
       @keydown.tab="handleTab"
       @keydown.down="moveFocus($event, 1)"
       @keydown.up="moveFocus($event, -1)"

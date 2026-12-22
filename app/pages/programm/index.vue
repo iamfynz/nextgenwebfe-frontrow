@@ -16,7 +16,7 @@ const {
 <template>
   <div class="space-y-group">
     <section class="rounded-card bg-background-contrast text-text-contrast-light px-card py-group md:px-group">
-      <p class="text-small font-bold uppercase tracking-wide text-primary">
+      <p class="text-small font-bold uppercase tracking-wide text-text-color">
         FrontendNow 2026
       </p>
       <h1 class="mt-section-margin text-heading-large font-bold">Programm</h1>

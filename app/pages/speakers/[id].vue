@@ -6,7 +6,7 @@
  */
 const route = useRoute()
 const { getSpeaker } = await useSpeakers()
-const { getSession } = await useSessions()
+const { getSessionsSorted } = await useSessions()
 
 const speaker = computed(() => getSpeaker(route.params.id as string))
 
@@ -18,10 +18,7 @@ if (!speaker.value) {
 }
 
 const sessions = computed(() =>
-  speaker.value!.sessions
-    .map(session => getSession(session.id))
-    .filter(session => session !== undefined)
-    .sort((a, b) => `${a.day}${a.startTime}`.localeCompare(`${b.day}${b.startTime}`)),
+  getSessionsSorted(speaker.value!.sessions.map(session => session.id)),
 )
 
 useSeoMeta({

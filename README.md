@@ -77,7 +77,7 @@ app/                      ← Quellcode (Nuxt-4-Konvention; entspricht /src der 
 ├── assets/css/main.css   Tailwind-Einstieg (tokens werden hier importiert)
 ├── components/
 │   ├── base/             Base/UI-Layer: BaseCard, BaseButton (button oder NuxtLink via `to`)
-│   ├── layout/           AppHeader (Navigation + Zähler), AppFooter
+│   ├── layout/           AppHeader (Navigation + Zähler), ThemeToggle (hell/dunkel), AppFooter
 │   ├── program/          ProgramToggle (Merken / Gemerkt)
 │   ├── session/          SessionCard, SessionList, SessionFilter, SessionDetail*
 │   └── speaker/          SpeakerCard, SpeakerDetailHero, SpeakerSessionList
@@ -86,11 +86,13 @@ app/                      ← Quellcode (Nuxt-4-Konvention; entspricht /src der 
 │   ├── useSessions       Domänenschicht: Sessions mit Track, Raum, Speakern aufgelöst
 │   ├── useSpeakers       Domänenschicht: Speaker mit Sessions aufgelöst
 │   ├── useSessionFilter  Headless-Filterlogik (Track, Tag, Level, UND-verknüpft)
-│   └── useMyProgram      Persönlicher State, localStorage, Rehydration
+│   ├── useMyProgram      Persönlicher State, localStorage, Rehydration
+│   └── useTheme          Theme hell/dunkel: Stand ablesen, umschalten, speichern
 ├── plugins/              service-worker.client: registriert /sw.js (nur im Build)
 ├── service-worker/sw.ts  Service Worker mit den Caching-Regeln (Workbox)
 ├── pages/                index, programm/, programm/[id], speakers/, speakers/[id], mein-programm
 ├── utils/formatDay.ts
+├── utils/theme.ts        Theme-Konstanten und Start-Skript für den <head>
 └── types/conference.ts
 server/api/conference-data.get.ts  liest den Datensatz pro Request (SSR-Simulation)
 tokens/tokens.css
@@ -133,6 +135,7 @@ ADR-Punkte entsprechend; Cross-Review und Klick-Test jeweils durch die andere Pe
 - Qualitäts-Gate (Schritt 4): ESLint über `@nuxt/eslint`, Regeln in [`eslint.config.js`](eslint.config.js). Als Fehler gelten `any`, ungenutzte Variablen und unbenannte Zahlen außer -1, 0 und 1; Warnungen brechen `npm run lint` ebenfalls ab. Es blockt an zwei Stellen: lokal bricht der Husky-Hook [`.husky/pre-commit`](.husky/pre-commit) den Commit ab (wird bei `npm install` eingerichtet), auf GitHub ist der Check „ESLint und Typecheck" aus [`.github/workflows/lint.yml`](.github/workflows/lint.yml) Pflicht für `main`, auch für Admins. Änderungen kommen deshalb nur über Pull Requests nach `main`. Gemeinsam getestet am 2026-11-29 an Markus' Rechner: Ein Commit mit `export const probe: any = 1` wurde vom Hook mit `no-explicit-any` abgebrochen (`husky - pre-commit script failed (code 1)`), der Stand von `main` blieb unverändert. Die Einzeltests davor stehen im [AI-LOG Vogl](docs/schritt4/AI-LOG-Vogl.md) (Eintrag 2) und in Andreas Review zu [PR #10](https://github.com/iamfynz/nextgenwebfe-frontrow/pull/10).
 - TypeScript ist auf 5.x gepinnt, weil `vue-tsc` TypeScript 7 noch nicht unterstützt.
 - Science Gothic und Inter werden derzeit über Google Fonts geladen; der Service Worker cacht sie ab dem zweiten Seitenaufruf (Schritt 3). Lokales Hosting würde die Lücke beim ersten Aufruf schließen und ist noch offen.
+- Dark Theme: Schalter „Dunkles Design" im Header. Ein Skript im `<head>` (`app/utils/theme.ts`) setzt `data-theme` vor dem ersten Zeichnen aus der gespeicherten Wahl, sonst aus der Systemeinstellung; die Farben kommen aus dem Dark-Block in `tokens/tokens.css`. Begründung in [Konzept C](docs/schritt1/03-state-management-konzept.md).
 - Kein Pinia, kein VueUse: Begründung in [ADR D](docs/schritt1/04-technologie-adr.md) und [Konzept C](docs/schritt1/03-state-management-konzept.md).
 
 ## Konventionen
